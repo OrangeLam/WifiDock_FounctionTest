@@ -1,0 +1,10 @@
+No,TestItemName,dllName,SerialPortName,Command,KeywWord,strstarsub,strendsub,LimitMax,LimitMin,Unit,Error Code,TestOrNo,Retry,Goto,AlwaysTest
+0,CheckMESRoute,MESTest,NA,CommonApproveStationNew?,OK:,NA,NA,NA,NA,NA,1.0.2,1,0,1,25
+1,PingDUT,PingHostCMD,NA,ping {hostip} -S {localip} -n 2 -w 500,65,NA,NA,NA,NA,NA,1.0.3,1,0,2,25
+2,TelnetConnect,TelnetConnect,NA,{hostip}&{localip},15,NA,NA,NA,NA,NA,1.0.4,1,0,3,25
+3,CheckMACList,CheckMACList,NA,GetMaclist?,NA,NA,NA,NA,NA,NA,1.0.7,1,0,6,25
+4,CheckBOSA,CheckBOSA,NA,GetBosaSN?,#,NA,NA,NA,NA,NA,1.0.21,1,0,20,25
+5,LEDTest,Led_RGB_HSITest,NA,NA,20,NA,NA,NA,NA,NA,1.0.12,0,0,11,25
+6,USB3.0 Test,USBTest,NA,u,the USB3.0 test OK!,the,press,NA,NA,NA,1.0.13,0,0,12,25
+7,exit,TelnetExitWriteLine,NA,exit,>,NA,NA,NA,NA,NA,1.0.24,1,0,23,25
+8,RestoreDefault,TelnetExitWriteLine,NA,restoredefault,NA,NA,NA,NA,NA,NA,1.0.25,1,0,24,25

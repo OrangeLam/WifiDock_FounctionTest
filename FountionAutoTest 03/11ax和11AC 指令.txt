@@ -1,0 +1,623 @@
+//user: factory
+//password: dev48f2yp2
+//IP: 192.168.2.2
+
+//Power ON
+
+umount /data
+flash_erase /dev/mtd2 0 0
+mount -t jffs2 mtd:data /data
+
+tftp -g -r alticelabs-pubca-chain.pem -l /data/alticelabs-pubca-chain.pem 192.168.2.100
+tftp -g -r 11174100030.pem -l /data/11174100030.pem 192.168.2.100 
+ls /data/*.pem
+
+###can use this command to delete the certificates################
+rm /data/*.pem         	 
+
+cp /data/alticelabs-pubca-chain.pem /data_backup/alticelabs-pubca-chain.pem
+cp /data/11174100030.pem /data_backup/11174100030.pem
+ls /data_backup/*.pem
+
+ ###can use this command to delete the certificates###############
+rm /data_backup/*.pem          
+
+srom_update 192.168.2.100 nvram_P221+P161.nvm
+
+clean_restore
+
+serialization --sap=11174100030 --product_id=D2260G --altice_sn=11174100030 --manufacturer_sn=1736200055 --date=20200625-1200 --equip_id=D2260G --hw_version=D2260G-00 --bom=2.0.0 --sw_version=1.6.1r9 --cid=0x1 --mac=CC:19:A8:42:27:7F
+
+
+ethctl eth0 media-type
+ethctl eth1 media-type
+
+wl -i wl0 phy_tempsense
+wl -i wl1 phy_tempsense
+
+ptinBoardDiag
+
+
+//White ON
+echo '1201' > proc/led
+echo '1501' > proc/led
+echo '1801' > proc/led
+
+//White OFF
+echo '1200' > proc/led
+echo '1500' > proc/led
+echo '1800' > proc/led
+
+//Red ON
+echo '1101' > proc/led
+echo '1401' > proc/led
+echo '1701' > proc/led
+
+//Red OFF
+echo '1100' > proc/led
+echo '1400' > proc/led
+echo '1700' > proc/led
+
+
+nvramUpdate Feature 0x02
+
+//Power OFF
+
+//Power ON
+
+//Wi-Fi Conducted Tests
+//Check if Wifi Drivers are in Test Mode
+wl -i wl0 ver
+wl -i wl1 ver
+
+//RX_5GHz11ax_36_HE20_MCS0NSS1_-90dBm_Ant1
+wl -i wl1 down 
+wl -i wl0 down 
+wl -i wl0 ap 0 
+wl -i wl0 phy_watchdog 0
+wl -i wl0 mpc 0
+wl -i wl0 chanspec 36/20
+wl -i wl0 up
+wl -i wl0 scansuppress 1
+wl -i wl0 rxchain 0x01
+wl -i wl0 phy_forcecal 1
+wl -i wl0 pkteng_stop tx
+wl -i wl0 reset_cnts
+wl -i wl0 counters
+
+//RX_5GHz11ax_36_HE20_MCS0NSS1_-90dBm_Ant2
+wl -i wl1 down 
+wl -i wl0 down 
+wl -i wl0 ap 0 
+wl -i wl0 phy_watchdog 0
+wl -i wl0 mpc 0
+wl -i wl0 chanspec 36/20
+wl -i wl0 up
+wl -i wl0 scansuppress 1
+wl -i wl0 rxchain 0x02
+wl -i wl0 phy_forcecal 1
+wl -i wl0 pkteng_stop tx
+wl -i wl0 reset_cnts
+wl -i wl0 counters
+
+//RX_5GHz11ax_36_HE20_MCS0NSS1_-90dBm_Ant3
+wl -i wl1 down 
+wl -i wl0 down 
+wl -i wl0 ap 0 
+wl -i wl0 phy_watchdog 0
+wl -i wl0 mpc 0
+wl -i wl0 chanspec 36/20
+wl -i wl0 up
+wl -i wl0 scansuppress 1
+wl -i wl0 rxchain 0x04
+wl -i wl0 phy_forcecal 1
+wl -i wl0 pkteng_stop tx
+wl -i wl0 reset_cnts
+wl -i wl0 counters
+
+//RX_5GHz11ax_36_HE20_MCS0NSS1_-90dBm_Ant4
+wl -i wl1 down 
+wl -i wl0 down 
+wl -i wl0 ap 0 
+wl -i wl0 phy_watchdog 0
+wl -i wl0 mpc 0
+wl -i wl0 chanspec 36/20
+wl -i wl0 up
+wl -i wl0 scansuppress 1
+wl -i wl0 rxchain 0x08
+wl -i wl0 phy_forcecal 1
+wl -i wl0 pkteng_stop tx
+wl -i wl0 reset_cnts
+wl -i wl0 counters
+
+//RX_5GHz11ax_100_HE20_MCS0NSS1_-90dBm_Ant1
+wl -i wl1 down 
+wl -i wl0 down 
+wl -i wl0 ap 0 
+wl -i wl0 phy_watchdog 0
+wl -i wl0 mpc 0
+wl -i wl0 chanspec 100/20
+wl -i wl0 up
+wl -i wl0 scansuppress 1
+wl -i wl0 rxchain 0x01
+wl -i wl0 phy_forcecal 1
+wl -i wl0 pkteng_stop tx
+wl -i wl0 reset_cnts
+wl -i wl0 counters
+
+//RX_5GHz11ax_100_HE20_MCS0NSS1_-90dBm_Ant2
+wl -i wl1 down 
+wl -i wl0 down 
+wl -i wl0 ap 0 
+wl -i wl0 phy_watchdog 0
+wl -i wl0 mpc 0
+wl -i wl0 chanspec 100/20
+wl -i wl0 up
+wl -i wl0 scansuppress 1
+wl -i wl0 rxchain 0x02
+wl -i wl0 phy_forcecal 1
+wl -i wl0 pkteng_stop tx
+wl -i wl0 reset_cnts
+wl -i wl0 counters
+
+//RX_5GHz11ax_100_HE20_MCS0NSS1_-90dBm_Ant3
+wl -i wl1 down 
+wl -i wl0 down 
+wl -i wl0 ap 0 
+wl -i wl0 phy_watchdog 0
+wl -i wl0 mpc 0
+wl -i wl0 chanspec 100/20
+wl -i wl0 up
+wl -i wl0 scansuppress 1
+wl -i wl0 rxchain 0x04
+wl -i wl0 phy_forcecal 1
+wl -i wl0 pkteng_stop tx
+wl -i wl0 reset_cnts
+wl -i wl0 counters
+
+//RX_5GHz11ax_100_HE20_MCS0NSS1_-90dBm_Ant4
+wl -i wl1 down 
+wl -i wl0 down 
+wl -i wl0 ap 0 
+wl -i wl0 phy_watchdog 0
+wl -i wl0 mpc 0
+wl -i wl0 chanspec 100/20
+wl -i wl0 up
+wl -i wl0 scansuppress 1
+wl -i wl0 rxchain 0x08
+wl -i wl0 phy_forcecal 1
+wl -i wl0 pkteng_stop tx
+wl -i wl0 reset_cnts
+wl -i wl0 counters
+
+//RX_2.4GHz11ax_6_HE20_MCS0NSS1_-92dBm_Ant1
+wl -i wl0 down
+wl -i wl1 down
+wl -i wl1 ap 0
+wl -i wl1 phy_watchdog 0
+wl -i wl1 mpc 0
+wl -i wl1 chanspec 6
+wl -i wl1 up
+wl -i wl1 scansuppress 1
+wl -i wl1 rxchain 0x01
+wl -i wl1 phy_forcecal 1
+wl -i wl1 pkteng_stop tx
+wl -i wl1 reset_cnts
+wl -i wl1 counters
+
+//RX_2.4GHz11ax_6_HE20_MCS0NSS1_-92dBm_Ant2
+wl -i wl0 down
+wl -i wl1 down
+wl -i wl1 ap 0
+wl -i wl1 phy_watchdog 0
+wl -i wl1 mpc 0
+wl -i wl1 chanspec 6
+wl -i wl1 up
+wl -i wl1 scansuppress 1
+wl -i wl1 rxchain 0x02
+wl -i wl1 phy_forcecal 1
+wl -i wl1 pkteng_stop tx
+wl -i wl1 reset_cnts
+wl -i wl1 counters
+
+//TX_5GHz11ax_36_HE160_MCS11NSS1_12dBm_Ant1
+wl -i wl1 down
+wl -i wl0 down
+wl -i wl0 country ALL
+wl -i wl0 mpc 0
+wl -i wl0 ap 0
+wl -i wl0 phy_watchdog 0
+wl -i wl0 band a
+wl -i wl0 bw_cap 5g 0xf
+wl -i wl0 chanspec 36/160
+wl -i wl0 up
+wl -i wl0 scansuppress 1
+wl -i wl0 txchain 0x01
+wl -i wl0 txcore -s 1 -c 0x1
+wl -i wl0 5g_rate -e 11 -s 1 -b 160 -l
+wl -i wl0 phy_forcecal 1
+wl -i wl0 pkteng_stop tx
+wl -i wl0 phy_tempsense
+wl -i wl0 pkteng_start 00:11:22:33:44:55 tx 120 1500 0
+wl -i wl0 txpwr1 -o -d 12
+wl -i wl0 curpower
+
+//TX_5GHz11ax_36_HE160_MCS11NSS1_12dBm_Ant2
+wl -i wl1 down
+wl -i wl0 down
+wl -i wl0 country ALL
+wl -i wl0 mpc 0
+wl -i wl0 ap 0
+wl -i wl0 phy_watchdog 0
+wl -i wl0 band a
+wl -i wl0 bw_cap 5g 0xf
+wl -i wl0 chanspec 36/160
+wl -i wl0 up
+wl -i wl0 scansuppress 1
+wl -i wl0 txchain 0x02
+wl -i wl0 txcore -s 1 -c 0x1
+wl -i wl0 5g_rate -e 11 -s 1 -b 160 -l
+wl -i wl0 phy_forcecal 1
+wl -i wl0 pkteng_stop tx
+wl -i wl0 phy_tempsense
+wl -i wl0 pkteng_start 00:11:22:33:44:55 tx 120 1500 0
+wl -i wl0 txpwr1 -o -d 12
+wl -i wl0 curpower
+
+//TX_5GHz11ax_36_HE160_MCS11NSS1_12dBm_Ant3
+wl -i wl1 down
+wl -i wl0 down
+wl -i wl0 country ALL
+wl -i wl0 mpc 0
+wl -i wl0 ap 0
+wl -i wl0 phy_watchdog 0
+wl -i wl0 band a
+wl -i wl0 bw_cap 5g 0xf
+wl -i wl0 chanspec 36/160
+wl -i wl0 up
+wl -i wl0 scansuppress 1
+wl -i wl0 txchain 0x04
+wl -i wl0 txcore -s 1 -c 0x1
+wl -i wl0 5g_rate -e 11 -s 1 -b 160 -l
+wl -i wl0 phy_forcecal 1
+wl -i wl0 pkteng_stop tx
+wl -i wl0 phy_tempsense
+wl -i wl0 pkteng_start 00:11:22:33:44:55 tx 120 1500 0
+wl -i wl0 txpwr1 -o -d 12
+wl -i wl0 curpower
+
+//TX_5GHz11ax_36_HE160_MCS11NSS1_12dBm_Ant4
+wl -i wl1 down
+wl -i wl0 down
+wl -i wl0 country ALL
+wl -i wl0 mpc 0
+wl -i wl0 ap 0
+wl -i wl0 phy_watchdog 0
+wl -i wl0 band a
+wl -i wl0 bw_cap 5g 0xf
+wl -i wl0 chanspec 36/160
+wl -i wl0 up
+wl -i wl0 scansuppress 1
+wl -i wl0 txchain 0x08
+wl -i wl0 txcore -s 1 -c 0x1
+wl -i wl0 5g_rate -e 11 -s 1 -b 160 -l
+wl -i wl0 phy_forcecal 1
+wl -i wl0 pkteng_stop tx
+wl -i wl0 phy_tempsense
+wl -i wl0 pkteng_start 00:11:22:33:44:55 tx 120 1500 0
+wl -i wl0 txpwr1 -o -d 12
+wl -i wl0 curpower
+
+//TX_5GHz11ax_100_HE80_MCS11NSS1_17dBm_Ant1
+wl -i wl1 down
+wl -i wl0 down
+wl -i wl0 country ALL
+wl -i wl0 mpc 0
+wl -i wl0 ap 0
+wl -i wl0 phy_watchdog 0
+wl -i wl0 band a
+wl -i wl0 bw_cap 5g 0xf
+wl -i wl0 chanspec 100/80
+wl -i wl0 up
+wl -i wl0 scansuppress 1
+wl -i wl0 txchain 0x01
+wl -i wl0 txcore -s 1 -c 0x1
+wl -i wl0 5g_rate -e 11 -s 1 -b 80 -l
+wl -i wl0 phy_forcecal 1
+wl -i wl0 pkteng_stop tx
+wl -i wl0 phy_tempsense
+wl -i wl0 pkteng_start 00:11:22:33:44:55 tx 120 1500 0
+wl -i wl0 txpwr1 -o -d 17
+wl -i wl0 curpower
+
+//TX_5GHz11ax_100_HE80_MCS11NSS1_17dBm_Ant2
+wl -i wl1 down
+wl -i wl0 down
+wl -i wl0 country ALL
+wl -i wl0 mpc 0
+wl -i wl0 ap 0
+wl -i wl0 phy_watchdog 0
+wl -i wl0 band a
+wl -i wl0 bw_cap 5g 0xf
+wl -i wl0 chanspec 100/80
+wl -i wl0 up
+wl -i wl0 scansuppress 1
+wl -i wl0 txchain 0x02
+wl -i wl0 txcore -s 1 -c 0x1
+wl -i wl0 5g_rate -e 11 -s 1 -b 80 -l
+wl -i wl0 phy_forcecal 1
+wl -i wl0 pkteng_stop tx
+wl -i wl0 phy_tempsense
+wl -i wl0 pkteng_start 00:11:22:33:44:55 tx 120 1500 0
+wl -i wl0 txpwr1 -o -d 17
+wl -i wl0 curpower
+
+//TX_5GHz11ax_100_HE80_MCS11NSS1_17dBm_Ant3
+wl -i wl1 down
+wl -i wl0 down
+wl -i wl0 country ALL
+wl -i wl0 mpc 0
+wl -i wl0 ap 0
+wl -i wl0 phy_watchdog 0
+wl -i wl0 band a
+wl -i wl0 bw_cap 5g 0xf
+wl -i wl0 chanspec 100/80
+wl -i wl0 up
+wl -i wl0 scansuppress 1
+wl -i wl0 txchain 0x04
+wl -i wl0 txcore -s 1 -c 0x1
+wl -i wl0 5g_rate -e 11 -s 1 -b 80 -l
+wl -i wl0 phy_forcecal 1
+wl -i wl0 pkteng_stop tx
+wl -i wl0 phy_tempsense
+wl -i wl0 pkteng_start 00:11:22:33:44:55 tx 120 1500 0
+wl -i wl0 txpwr1 -o -d 17
+wl -i wl0 curpower
+
+//TX_5GHz11ax_100_HE80_MCS11NSS1_17dBm_Ant4
+wl -i wl1 down
+wl -i wl0 down
+wl -i wl0 country ALL
+wl -i wl0 mpc 0
+wl -i wl0 ap 0
+wl -i wl0 phy_watchdog 0
+wl -i wl0 band a
+wl -i wl0 bw_cap 5g 0xf
+wl -i wl0 chanspec 100/80
+wl -i wl0 up
+wl -i wl0 scansuppress 1
+wl -i wl0 txchain 0x08
+wl -i wl0 txcore -s 1 -c 0x1
+wl -i wl0 5g_rate -e 11 -s 1 -b 80 -l
+wl -i wl0 phy_forcecal 1
+wl -i wl0 pkteng_stop tx
+wl -i wl0 phy_tempsense
+wl -i wl0 pkteng_start 00:11:22:33:44:55 tx 120 1500 0
+wl -i wl0 txpwr1 -o -d 17
+wl -i wl0 curpower
+
+//TX_2.4GHz11ax_3_HE40_MCS11NSS1_12dBm_Ant1
+wl -i wl0 down
+wl -i wl1 down
+wl -i wl1 country ALL
+wl -i wl1 mpc 0
+wl -i wl1 ap 0
+wl -i wl1 phy_watchdog 0
+wl -i wl1 band b
+wl -i wl1 bw_cap 2g 0x3
+wl -i wl1 chanspec 5u
+wl -i wl1 up
+wl -i wl1 scansuppress 1
+wl -i wl1 txchain 0x01
+wl -i wl1 txcore -s 1 -c 0x1
+wl -i wl1 2g_rate -e 11 -s 1 -b 40 -l
+wl -i wl1 phy_forcecal 1
+wl -i wl1 pkteng_stop tx
+wl -i wl1 phy_tempsense
+wl -i wl1 pkteng_start 00:11:22:33:44:55 tx 230 1200 0
+wl -i wl1 txpwr1 -o -d 12
+wl -i wl1 curpower
+
+//TX_2.4GHz11ax_6_HE40_MCS11NSS1_12dBm_Ant1
+wl -i wl0 down
+wl -i wl1 down
+wl -i wl1 country ALL
+wl -i wl1 mpc 0
+wl -i wl1 ap 0
+wl -i wl1 phy_watchdog 0
+wl -i wl1 band b
+wl -i wl1 bw_cap 2g 0x3
+wl -i wl1 chanspec 8u
+wl -i wl1 up
+wl -i wl1 scansuppress 1
+wl -i wl1 txchain 0x01
+wl -i wl1 txcore -s 1 -c 0x1
+wl -i wl1 2g_rate -e 11 -s 1 -b 40 -l
+wl -i wl1 phy_forcecal 1
+wl -i wl1 pkteng_stop tx
+wl -i wl1 phy_tempsense
+wl -i wl1 pkteng_start 00:11:22:33:44:55 tx 230 1200 0
+wl -i wl1 txpwr1 -o -d 12
+wl -i wl1 curpower
+
+//TX_2.4GHz11ax_9_HE40_MCS11NSS1_12dBm_Ant1
+wl -i wl0 down
+wl -i wl1 down
+wl -i wl1 country ALL
+wl -i wl1 mpc 0
+wl -i wl1 ap 0
+wl -i wl1 phy_watchdog 0
+wl -i wl1 band b
+wl -i wl1 bw_cap 2g 0x3
+wl -i wl1 chanspec 11u
+wl -i wl1 up
+wl -i wl1 scansuppress 1
+wl -i wl1 txchain 0x01
+wl -i wl1 txcore -s 1 -c 0x1
+wl -i wl1 2g_rate -e 11 -s 1 -b 40 -l
+wl -i wl1 phy_forcecal 1
+wl -i wl1 pkteng_stop tx
+wl -i wl1 phy_tempsense
+wl -i wl1 pkteng_start 00:11:22:33:44:55 tx 230 1200 0
+wl -i wl1 txpwr1 -o -d 12
+wl -i wl1 curpower
+
+//TX_2.4GHz11ax_3_HE40_MCS11NSS1_12dBm_Ant2
+wl -i wl0 down
+wl -i wl1 down
+wl -i wl1 country ALL
+wl -i wl1 mpc 0
+wl -i wl1 ap 0
+wl -i wl1 phy_watchdog 0
+wl -i wl1 band b
+wl -i wl1 bw_cap 2g 0x3
+wl -i wl1 chanspec 5u
+wl -i wl1 up
+wl -i wl1 scansuppress 1
+wl -i wl1 txchain 0x02
+wl -i wl1 txcore -s 1 -c 0x1
+wl -i wl1 2g_rate -e 11 -s 1 -b 40 -l
+wl -i wl1 phy_forcecal 1
+wl -i wl1 pkteng_stop tx
+wl -i wl1 phy_tempsense
+wl -i wl1 pkteng_start 00:11:22:33:44:55 tx 230 1200 0
+wl -i wl1 txpwr1 -o -d 12
+wl -i wl1 curpower
+
+//TX_2.4GHz11ax_6_HE40_MCS11NSS1_12dBm_Ant2
+wl -i wl0 down
+wl -i wl1 down
+wl -i wl1 country ALL
+wl -i wl1 mpc 0
+wl -i wl1 ap 0
+wl -i wl1 phy_watchdog 0
+wl -i wl1 band b
+wl -i wl1 bw_cap 2g 0x3
+wl -i wl1 chanspec 8u
+wl -i wl1 up
+wl -i wl1 scansuppress 1
+wl -i wl1 txchain 0x02
+wl -i wl1 txcore -s 1 -c 0x1
+wl -i wl1 2g_rate -e 11 -s 1 -b 40 -l
+wl -i wl1 phy_forcecal 1
+wl -i wl1 pkteng_stop tx
+wl -i wl1 phy_tempsense
+wl -i wl1 pkteng_start 00:11:22:33:44:55 tx 230 1200 0
+wl -i wl1 txpwr1 -o -d 12
+wl -i wl1 curpower
+
+//TX_2.4GHz11ax_9_HE40_MCS11NSS1_12dBm_Ant2
+wl -i wl0 down
+wl -i wl1 down
+wl -i wl1 country ALL
+wl -i wl1 mpc 0
+wl -i wl1 ap 0
+wl -i wl1 phy_watchdog 0
+wl -i wl1 band b
+wl -i wl1 bw_cap 2g 0x3
+wl -i wl1 chanspec 11u
+wl -i wl1 up
+wl -i wl1 scansuppress 1
+wl -i wl1 txchain 0x02
+wl -i wl1 txcore -s 1 -c 0x1
+wl -i wl1 2g_rate -e 11 -s 1 -b 40 -l
+wl -i wl1 phy_forcecal 1
+wl -i wl1 pkteng_stop tx
+wl -i wl1 phy_tempsense
+wl -i wl1 pkteng_start 00:11:22:33:44:55 tx 230 1200 0
+wl -i wl1 txpwr1 -o -d 12
+wl -i wl1 curpower
+
+
+
+nvramUpdate Feature 0x00
+
+//Power OFF
+
+//Power ON
+
+//Wi-Fi Radiated
+
+//Iperf3 test at 2.4Ghz
+wl -i wl0 down
+wl -i wl1 down
+wl -i wl1 country E0/781
+wl -i wl1 up
+wl -i wl1 join "COSHIP_MANUF"
+wl -i wl1 txpwr1 -o -d 2
+wl -i wl1 txpwr1
+
+
+
+
+wl -i wl1 assoclist
+wl -i wl1 sta_info <mac_assoc>
+wl -i wl1 rate
+wl -i wl1 nrate
+
+//Iperf3  test at 5Ghz
+wl -i wl1 down
+wl -i wl0 down
+wl -i wl0 country E0/781
+wl -i wl0 up
+wl -i wl0 join "COSHIP_MANUF"
+wl -i wl0 txpwr1 -o -d 2
+wl -i wl0 txpwr1
+
+
+
+
+wl -i wl0 assoclist
+wl -i wl0 sta_info <mac_assoc>
+wl -i wl0 rate
+wl -i wl0 nrate
+
+
+//Power OFF
+
+//Power ON
+
+//LAN Ethernet
+
+//Power OFF
+
+//Power ON
+
+alabs_flasher ftp://anonymous@192.168.2.100/Altice_D2260G_1.4.0r7_SFR
+clean_restore
+
+####################################################################################
+client version use“SSH" tool to login
+
+//user: admin
+//password: 4h6a2na97sb
+//IP: 192.168.2.2
+
+after login send:
+sh
+cli
+####################################################################################
+
+
+factory/check-ver
+
+factory/serialization-show
+
+factory/wlan-ft
+
+factory/check-certificates
+
+//if wlan-ft == 0x02 use:
+factory/wlan-ft-reset
+factory/reboot
+
+//Power OFF
+
+//Swap from Client version to Factory version, use:
+factory/swapboot --mode=2
+factory/cleanrestore
+
+//Swap from Factory version to Client version, use:
+bcm_bootstate 1
+clean_restore
+

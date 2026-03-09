@@ -1,0 +1,28 @@
+No,TestItemName,dllName,SerialPortName,Command,KeywWord,strstarsub,strendsub,LimitMax,LimitMin,Unit,Error Code,TestOrNo,Retry,Goto,AlwaysTest
+0,CheckMESRoute,MESTest,NA,CommonApproveStationNew?,OK,NA,NA,NA,NA,NA,1.0.1,0,0,1,30
+1,PingDUT,PingHostCMD,NA,ping {hostip} -S {localip} -n 2 -w 500,65,NA,NA,NA,NA,NA,1.0.2,0,0,2,30
+2,TelnetConnect,TelnetConnect,NA,{hostip}&{localip},15,NA,NA,NA,NA,NA,1.0.3,0,0,3,30
+3,CheckAgingFlag,TelnetWriteLineGetValue,NA,cat /proc/environment/aging_flag,0,NA,NA,NA,NA,NA,1.0.4,0,0,4,28
+4,CheckAgingState,TelnetWriteLineGetValue,NA,cat /proc/environment/aging_state,1,NA,NA,NA,NA,NA,1.0.5,0,0,5,28
+5,CheckAgingTime,TelnetWriteLineGetValue,NA,cat /proc/environment/aging_time,14400,time,#,99999,14400,NA,1.0.6,0,0,6,28
+6,CheckMD5,TelnetWriteLineGetValue,NA,cd /mnt/defaults/wl;md5sum nvram.nvm,nvram,NA,nvram,NA,NA,NA,1.0.7,0,0,7,28
+7,GetMACList,GetMACList,NA,GetMaclist?,NA,NA,NA,NA,NA,NA,1.0.8,0,0,8,28
+8,DelateCertificates,DelateCertificates,NA,rm /security/certificates/*.pem,NA,NA,NA,NA,NA,NA,1.0.9,0,0,9,28
+9,WriteMACCertificates,WriteMACCertificates,NA,{localip},5054494E5C,NA,NA,NA,NA,NA,1.0.10,0,0,10,28
+10,WriteAlticelabsCertificates,WriteAlticelabsCertificates,NA,{localip},alticelabs-pubca-chain.pem,NA,NA,NA,NA,NA,1.0.11,0,0,11,28
+11,RingTest,NA,NA,voice -d 0 &,SUCCESS EPSIG_RINGING,NA,NA,NA,NA,NA,1.0.12,0,1,12,28
+12,Button & Serial Test,ButtonTest,NA,WPS(short)&WIFI(short)&Serial OK&RMA debug pin active,5000,NA,NA,NA,NA,NA,1.0.13,0,0,13,28
+13,USB2.0 Test,USBTest,NA,u,the USB2.0 test OK!,the,press,NA,NA,NA,1.0.14,1,3,14,28
+14,security nvram,USBTest,NA,n,generate security nvram successful,done.,press,NA,NA,NA,1.0.15,1,1,15,28
+15,CheckHWVersion,TelnetWriteLineGetValue,NA,cat /etc/sdmc_config/deviceParaStatic.conf | grep -i hwversion,CustomerHWVersion=V1.0,NA,nvram,NA,NA,NA,1.0.16,1,0,16,28
+16,CheckFWVersion,TelnetWriteLineGetValue,NA,cat /etc/sdmc_config/deviceParaStatic.conf | grep -i swversion,CustomerSWVersion=S07.33.2D.008,NA,NA,NA,NA,NA,1.0.17,1,0,17,28
+17,CheckCompileTime,TelnetWriteLineGetValue,NA,cat /proc/version,NA,NA,NA,NA,NA,NA,1.0.18,1,0,18,28
+18,CheckNvramVersion,TelnetWriteLineGetValue,NA,wl -i wl0 revinfo | grep -i boardrev,boardrev P103,NA,NA,NA,NA,NA,1.0.19,1,0,19,28
+19,CheckNvramVersion2,TelnetWriteLineGetValue,NA,wl -i wl1 revinfo | grep -i boardrev,boardrev P203,NA,NA,NA,NA,NA,1.0.20,1,0,20,28
+20,WriteMACList,WriteMACList,NA,GetMaclist?,NA,NA,NA,NA,NA,NA,1.0.21,1,0,21,28
+21,CheckBOSAMESCompare,CheckBOSAMESCompare,NA,GetBosaSNnew?,NA,NA,NA,NA,NA,NA,1.0.22,1,0,22,28
+22,WriteBOSA,WriteBOSA,NA,GetBosaSNnew?,#,NA,NA,NA,NA,NA,1.0.23,1,0,23,28
+23,ChecknvramUpdate,TelnetWriteLine,NA,cat /proc/environment/wlFeature,NA,NA,NA,NA,NA,NA,1.0.24,1,0,24,28
+24,exit wifi,TelnetWriteLine,NA,echo wlFeature=0x02>/proc/nvram/set,NA,NA,NA,NA,NA,NA,1.0.25,1,0,25,28
+25,exit,TelnetExitWriteLine,NA,exit,>,NA,NA,NA,NA,NA,1.0.26,1,0,26,28
+26,RestoreDefault,TelnetExitWriteLine,NA,restoredefault,NA,NA,NA,NA,NA,NA,1.0.27,1,0,27,28

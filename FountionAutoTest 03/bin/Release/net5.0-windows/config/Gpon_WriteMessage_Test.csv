@@ -1,0 +1,26 @@
+No,TestItemName,dllName,SerialPortName,Command,KeywWord,strstarsub,strendsub,LimitMax,LimitMin,Unit,Error Code,TestOrNo,Retry,Goto,AlwaysTest
+1,CheckMESRoute,MESTest,NA,CommonApproveStationNew£¿,OK:,NA,NA,NA,NA,NA,1.0.1,1,0,1,26
+2,PingDUT,PingHostCMD,NA,ping 192.168.1.1 -S 192.168.1.11 -n 2 -w 500,65,NA,NA,NA,NA,NA,1.0.2,1,0,2,26
+3,TelnetConnect,TelnetConnect,NA,192.168.1.1&192.168.1.11,15,NA,NA,NA,NA,NA,1.0.3,1,0,3,26
+4,CheckAgingFlag,TelnetWriteLine,NA,cat /proc/environment/aging_flag,0,NA,NA,NA,NA,NA,1.0.4,1,0,4,26
+5,CheckMD5,TelnetWriteLineGetValue,NA,cd /mnt/defaults/wl;md5sum nvram.nvm,nvram,NA,nvram,NA,NA,NA,1.0.5,1,0,5,26
+6,GetMACList,GetMACList,NA,GetMaclist?,NA,NA,NA,NA,NA,NA,1.0.6,1,0,6,26
+7,DelateCertificates,DelateCertificates,NA,rm /security/certificates//*.pem,NA,NA,NA,NA,NA,NA,1.0.7,1,0,7,26
+8,WriteMACCertificates,WriteMACCertificates,NA,192.168.1.11,NA,NA,NA,NA,NA,NA,1.0.8,1,0,8,26
+9,WriteAlticelabsCertificates,WriteAlticelabsCertificates,NA,192.168.1.11,alticelabs-pubca-chain.pem,NA,NA,NA,NA,NA,1.0.9,1,0,9,26
+10,RingTest,RingTest,NA,NA,NA,NA,NA,NA,NA,NA,1.0.10,0,0,10,26
+11,Button & Serial Test,ButtonTest,NA,Button & Serial Port Test,500,NA,NA,NA,NA,NA,1.0.11,1,0,11,26
+12,LEDTest,LEDTest,NA,Check LED,20,NA,NA,NA,NA,NA,1.0.12,1,0,12,26
+13,USB2.0 Test,USBTest,NA,u,the USB2.0 test OK!,the,press,NA,NA,NA,1.0.13,0,0,13,26
+14,security nvram,USBTest,NA,n,generate security nvram successful,done.,press,NA,NA,NA,1.0.14,0,0,14,26
+15,CheckHWVersion,TelnetWriteLineGetValue,NA,cat /etc/sdmc_config/deviceParaStatic.conf | grep -i hwversion,CustomerHWVersion=V1.0,NA,nvram,NA,NA,NA,1.0.15,1,0,15,26
+16,CheckFWVersion,TelnetWriteLineGetValue,NA,cat /etc/sdmc_config/deviceParaStatic.conf | grep -i swversion,CustomerSWVersion=S07.33.2D.003,NA,NA,NA,NA,NA,1.0.16,1,0,16,26
+17,CheckCompileTime,TelnetWriteLineGetValue,NA,cat /proc/version,NA,NA,NA,NA,NA,NA,1.0.17,1,0,17,26
+18,CheckNvramVersion,TelnetWriteLineGetValue,NA,wl -i wl0 revinfo | grep -i boardrev,boardrev P101,NA,NA,NA,NA,NA,1.0.18,1,0,18,26
+19,WriteMACList,WriteMACList,NA,GetMaclist?,NA,NA,NA,NA,NA,NA,1.0.19,1,0,19,26
+20,CheckBOSAMESCompare,CheckBOSACompare,NA,GetBosaSN?&GetBosaSNnew?,NA,NA,NA,NA,NA,NA,1.0.20,1,0,19,26
+21,WriteBOSA,WriteBOSA,NA,NA,#,NA,NA,NA,NA,NA,1.0.21,1,0,20,26
+22,nvramUpdate,TelnetWriteLine,NA,echo bootdelay=15 > /proc/nvram/set,NA,NA,NA,NA,NA,NA,1.0.22,1,0,21,26
+23,ChecknvramUpdate,TelnetWriteLine,NA,cat /proc/environment/wlFeature,NA,NA,NA,NA,NA,NA,1.0.23,1,0,22,26
+24,exit,TelnetExitWriteLine,NA,exit,>,NA,NA,NA,NA,NA,1.0.24,1,0,23,26
+25,RestoreDefault,TelnetExitWriteLine,NA,restoredefault,NA,NA,NA,NA,NA,NA,1.0.25,1,0,24,26

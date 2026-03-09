@@ -1,0 +1,7 @@
+No,TestItemName,dllName,SerialPortName,Command,KeywWord,strstarsub,strendsub,LimitMax,LimitMin,Unit,Error Code,TestOrNo,Retry,Goto,AlwaysTest
+0,CheckMESRoute,MESTest,NA,CommonApproveStationNew£¿,OK:,NA,NA,NA,NA,NA,1.0.1,0,0,1,25
+1,PingDUT,PingHostCMD,NA,ping {hostip} -S {localip} -n 2 -w 500,65,NA,NA,NA,NA,NA,1.0.2,1,0,2,25
+2,TelnetConnect,TelnetConnect,NA,{hostip}&{localip},15,NA,NA,NA,NA,NA,1.0.3,1,0,3,25
+21,nvramUpdate,TelnetWriteLine,NA,echo wlFeature=0x02 > /proc/nvram/set,NA,NA,NA,NA,NA,NA,1.0.22,1,0,21,25
+22,ChecknvramUpdate,TelnetWriteLine,NA,cat /proc/environment/wlFeature,0x02,NA,NA,NA,NA,NA,1.0.23,1,0,22,25
+24,Reboot,TelnetExitWriteLine,NA,reboot,NA,NA,NA,NA,NA,NA,1.0.25,1,0,24,25

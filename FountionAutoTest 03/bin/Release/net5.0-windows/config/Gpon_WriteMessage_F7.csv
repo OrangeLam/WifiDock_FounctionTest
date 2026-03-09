@@ -1,0 +1,10 @@
+No,TestItemName,dllName,SerialPortName,Command,KeywWord,strstarsub,strendsub,LimitMax,LimitMin,Unit,Error Code,TestOrNo,Retry,Goto,AlwaysTest
+0,CheckMESRoute,MESTest,NA,CommonApproveStationNew,OK:,NA,NA,NA,NA,NA,1.0.1,0,0,1,9
+1,PingDUT,PingHostCMD,NA,ping {hostip} -S {localip} -n 2 -w 500,65,NA,NA,NA,NA,NA,1.0.2,0,0,2,9
+2,WebUpgrade,WebUpgradeTest,NA,NA,120,NA,NA,NA,NA,NA,1.0.3,0,0,3,9
+3,PingDUTRe,PingHostCMD,NA,ping {hostip},100,NA,NA,NA,NA,NA,1.0.4,1,0,9,9
+4,SSHConnect,SSHConnect,NA,{hostip}&altfactory&pPRodU6c17!0nN,65,NA,NA,NA,NA,NA,1.0.5,0,0,5,9
+5,SSHWriteCmd1,SSHWriteLineGetValue,NA,echo dhd1=11 > /proc/nvram/set,>,NA,NA,NA,NA,NA,1.0.6,0,0,6,9
+6,SSHWriteCmd2,SSHWriteLineGetValue,NA,echo rdp1=128 >  /proc/nvram/set,>,NA,NA,NA,NA,NA,1.0.7,0,0,7,9
+7,SSHWriteCmd3,SSHWriteLineGetValue,NA,"echo gponpswd=""          "" > /proc/nvram/set",>,NA,NA,NA,NA,NA,1.0.8,0,0,8,9
+8,RestoreDefault,SSHRestoreWriteLine,NA,restore_default,12,NA,NA,NA,NA,NA,1.0.9,1,0,9,9

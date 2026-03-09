@@ -1,0 +1,98 @@
+[
+  {
+    "Select": "True",
+    "DUTID": "1",
+    "LocalIP": "192.168.1.10",
+    "HostIP": "192.168.1.101"
+  },
+  {
+    "Select": "True",
+    "DUTID": "2",
+    "LocalIP": "192.168.1.10",
+    "HostIP": "192.168.1.102"
+  },
+  {
+    "Select": "True",
+    "DUTID": "3",
+    "LocalIP": "192.168.1.10",
+    "HostIP": "192.168.1.103"
+  },
+  {
+    "Select": "True",
+    "DUTID": "4",
+    "LocalIP": "192.168.1.10",
+    "HostIP": "192.168.1.104"
+  },
+  {
+    "Select": "True",
+    "DUTID": "5",
+    "LocalIP": "192.168.1.10",
+    "HostIP": "192.168.1.105"
+  },
+  {
+    "Select": "True",
+    "DUTID": "6",
+    "LocalIP": "192.168.1.10",
+    "HostIP": "192.168.1.106"
+  },
+  {
+    "Select": "True",
+    "DUTID": "7",
+    "LocalIP": "192.168.1.10",
+    "HostIP": "192.168.1.107"
+  },
+  {
+    "Select": "True",
+    "DUTID": "8",
+    "LocalIP": "192.168.1.10",
+    "HostIP": "192.168.1.108"
+  },
+  {
+    "Select": "True",
+    "DUTID": "9",
+    "LocalIP": "192.168.1.10",
+    "HostIP": "192.168.1.109"
+  },
+  {
+    "Select": "True",
+    "DUTID": "10",
+    "LocalIP": "192.168.1.10",
+    "HostIP": "192.168.1.110"
+  },
+  {
+    "Select": "True",
+    "DUTID": "11",
+    "LocalIP": "192.168.1.10",
+    "HostIP": "192.168.1.111"
+  },
+  {
+    "Select": "True",
+    "DUTID": "12",
+    "LocalIP": "192.168.1.10",
+    "HostIP": "192.168.1.112"
+  },
+  {
+    "Select": "True",
+    "DUTID": "13",
+    "LocalIP": "192.168.1.10",
+    "HostIP": "192.168.1.113"
+  },
+  {
+    "Select": "True",
+    "DUTID": "14",
+    "LocalIP": "192.168.1.10",
+    "HostIP": "192.168.1.114"
+  },
+  {
+    "Select": "True",
+    "DUTID": "15",
+    "LocalIP": "192.168.1.10",
+    "HostIP": "192.168.1.115"
+  },
+  {
+    "Select": "True",
+    "DUTID": "16",
+    "LocalIP": "192.168.1.10",
+    "HostIP": "192.168.1.116"
+  }
+]

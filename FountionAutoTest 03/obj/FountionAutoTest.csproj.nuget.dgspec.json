@@ -1,0 +1,110 @@
+{
+  "format": 1,
+  "restore": {
+    "D:\\Program\\2023\\Gpon\\测试程序\\AoutTest_V1.0.0.3\\AoutTest_1拖16\\FountionAutoTest 03\\FountionAutoTest.csproj": {}
+  },
+  "projects": {
+    "D:\\Program\\2023\\Gpon\\测试程序\\AoutTest_V1.0.0.3\\AoutTest_1拖16\\FountionAutoTest 03\\FountionAutoTest.csproj": {
+      "version": "1.0.0.5",
+      "restore": {
+        "projectUniqueName": "D:\\Program\\2023\\Gpon\\测试程序\\AoutTest_V1.0.0.3\\AoutTest_1拖16\\FountionAutoTest 03\\FountionAutoTest.csproj",
+        "projectName": "FountionAutoTest",
+        "projectPath": "D:\\Program\\2023\\Gpon\\测试程序\\AoutTest_V1.0.0.3\\AoutTest_1拖16\\FountionAutoTest 03\\FountionAutoTest.csproj",
+        "packagesPath": "C:\\Users\\12412034\\.nuget\\packages\\",
+        "outputPath": "D:\\Program\\2023\\Gpon\\测试程序\\AoutTest_V1.0.0.3\\AoutTest_1拖16\\FountionAutoTest 03\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "E:\\SoftWare\\VSStudio\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\12412034\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net5.0-windows"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net5.0-windows7.0": {
+            "targetAlias": "net5.0-windows",
+            "projectReferences": {
+              "D:\\Program\\2023\\Gpon\\测试程序\\AoutTest_V1.0.0.3\\AoutTest_1拖16\\WebUpgradeTest\\WebUpgradeTest.csproj": {
+                "projectPath": "D:\\Program\\2023\\Gpon\\测试程序\\AoutTest_V1.0.0.3\\AoutTest_1拖16\\WebUpgradeTest\\WebUpgradeTest.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.100"
+      },
+      "frameworks": {
+        "net5.0-windows7.0": {
+          "targetAlias": "net5.0-windows",
+          "dependencies": {
+            "Newtonsoft.Json": {
+              "target": "Package",
+              "version": "[13.0.1, )"
+            },
+            "SSH.NET": {
+              "target": "Package",
+              "version": "[2023.0.0, )"
+            },
+            "System.IO.Ports": {
+              "target": "Package",
+              "version": "[6.0.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            },
+            "Microsoft.WindowsDesktop.App.WindowsForms": {
+              "privateAssets": "none"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.103\\RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "D:\\Program\\2023\\Gpon\\测试程序\\AoutTest_V1.0.0.3\\AoutTest_1拖16\\WebUpgradeTest\\WebUpgradeTest.csproj": {
+      "restore": {
+        "projectUniqueName": "D:\\Program\\2023\\Gpon\\测试程序\\AoutTest_V1.0.0.3\\AoutTest_1拖16\\WebUpgradeTest\\WebUpgradeTest.csproj",
+        "projectName": "WebUpgradeTest",
+        "projectPath": "D:\\Program\\2023\\Gpon\\测试程序\\AoutTest_V1.0.0.3\\AoutTest_1拖16\\WebUpgradeTest\\WebUpgradeTest.csproj",
+        "UsingMicrosoftNETSdk": false,
+        "frameworks": {
+          "net48": {
+            "projectReferences": {}
+          }
+        }
+      },
+      "frameworks": {
+        "net48": {}
+      }
+    }
+  }
+}
